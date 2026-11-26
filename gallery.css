@@ -1,0 +1,55 @@
+.section { padding: 2.5rem 1rem; }
+.section-content { max-width: 56rem; margin: 0 auto; }
+.gallery-section, .alternate { background: #f8fafc; }
+.section h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+.section h3 { font-size: 1rem; font-weight: 600; }
+.section p { margin-top: .55rem; color: #475569; }
+.excerpt, .content-media { margin: 1.25rem 0 0; }
+.excerpt video, .content-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .625rem;
+    background: #e2e8f0;
+}
+.excerpt figcaption, .content-media figcaption {
+    margin-top: .75rem;
+    color: #334155;
+}
+.clip-picker:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .65rem;
+    margin-top: 1.25rem;
+}
+.clip-picker button {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    border-radius: .5rem;
+    background: white;
+    color: #1e293b;
+}
+.clip-picker button[aria-pressed="true"] {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 1px #1d4ed8;
+    background: #eff6ff;
+}
+.clip-picker button:hover { border-color: #1d4ed8; }
+.clip-picker button:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
+.clip-picker img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.clip-picker span { display: block; padding: .5rem; font-size: .875rem; line-height: 1.25; }
+.content-media img { display: block; max-width: min(100%, 42rem); margin: auto; }
+.content-media figcaption { text-align: center; }
+.room-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.room-images img { width: 100%; height: auto; }
+.resource-links { margin: .75rem 0 1rem; padding-left: 1.25rem; list-style: disc; }
+.section a { color: #1d4ed8; text-decoration: underline; }
+.demo-frame, .slides-frame { display: block; width: 100%; border: 1px solid #cbd5e1; border-radius: .5rem; }
+.slides-heading { margin: 1.5rem 0 .5rem; }
+.slides-frame { aspect-ratio: 16 / 10; }
+@media (max-width: 720px) {
+    .clip-picker:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

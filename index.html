@@ -1,9 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta name="description" content="MM-Conv: A Multi-Modal Conversational Dataset for Virtual Humans presented at ECCV Multimodal Agents Workshop.">
-<meta name="keywords" content="MM-Conv, multimodal agents, ECCV, AI2-THOR, virtual humans, conversational dataset">
-
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,24 +8,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gallery.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
         }
 
-        /* Hover effect for Data button */
-        .hover-data:hover {
-            content: 'Soon';
-            background-color: gray;
-            color: white;
-        }
     </style>
 </head>
-
-<body class="bg-gray-100">
-
-    <!-- Header Section -->
-    <header class="text-center py-8 bg-white shadow-md">
+<body class="bg-white text-gray-900">
+    <header class="text-center px-4 py-8 bg-white shadow-md">
         <h1 class="text-3xl font-bold">MM-Conv: A Multi-Modal Conversational Dataset for Virtual Humans</h1>
         <p class="mt-4 text-lg text-gray-700">Anna Deichler, Jim O'Regan, Fethiye Irmak Dogan, Lubos Marcinek, Anna Klezovich, Iolanda Leite, Jonas Beskow</p>
         <p class="mt-3 text-gray-600">KTH Royal Institute of Technology</p>
@@ -37,126 +25,111 @@
    <p class="mt-1 text-xl text-gray-600">LREC 2026 (Full Paper)</p>
    <div class="flex flex-col items-center mt-4 space-y-2">
     <div class="flex flex-wrap justify-center gap-2">
-        <a href="https://arxiv.org/abs/2605.21796" target="_blank">
-            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Paper (LREC 2026)</button>
-        </a>
-        <a href="https://arxiv.org/abs/2410.00253" target="_blank">
-            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Paper (ECCV WS)</button>
-        </a>
-        <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Code</button>
-        <a href="https://huggingface.co/datasets/hsi-workshop/referential-gesture-challenge" target="_blank">
-            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded">🤗 Data</button>
-        </a>
-        <a href="https://huggingface.co/spaces/annadeichler/MM-Conv" target="_blank">
-            <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Demo</button>
-        </a>
+        <a href="https://arxiv.org/abs/2605.21796" target="_blank" rel="noopener" class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Paper (LREC 2026)</a>
+        <a href="https://arxiv.org/abs/2410.00253" target="_blank" rel="noopener" class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Paper (ECCV WS)</a>
+        <a href="https://huggingface.co/datasets/hsi-workshop/referential-gesture-challenge" target="_blank" rel="noopener" class="bg-gray-200 text-gray-700 px-4 py-2 rounded">🤗 Data</a>
+        <a href="https://huggingface.co/spaces/annadeichler/MM-Conv" target="_blank" rel="noopener" class="bg-gray-200 text-gray-700 px-4 py-2 rounded">Open demo</a>
     </div>
 </div>
 
+        <p class="max-w-3xl mx-auto mt-5 text-gray-700">
+            MM-Conv records two-person conversations in shared 3D rooms, with synchronized speech, motion capture, and gaze.
+            Scene graphs and timed annotations link what speakers say and where they point to objects in the room.
+        </p>
     </header>
-
-    <!-- HSI Workshop Announcement Banner -->
-    <section class="py-6 bg-white">
-        <div class="max-w-4xl mx-auto px-4">
-            <a href="https://www.hsi-workshop.com" target="_blank" rel="noopener"
-               class="block rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 transition-colors px-6 py-4 text-center">
-                <span class="inline-block text-xs font-semibold uppercase tracking-wide text-gray-500">New</span>
-                <p class="mt-1 text-lg font-semibold text-gray-800">
-                    Referential Gesture Generation Challenge
-                </p>
-                <p class="mt-1 text-gray-600">
-                    at the Human-Scene Interaction (HSI) Workshop, ECCV 2026 &rarr;
-                </p>
-            </a>
-        </div>
-    </section>
-
-    <!-- Abstract Section -->
-    <section class="py-8 bg-white">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-2xl font-bold">Abstract</h2>
-            <p class="mt-4 text-gray-700">
-                In this paper, we present a novel dataset captured using a VR headset to record conversations between participants within a physics simulator (AI2-THOR). Our primary objective is to extend the field of co-speech gesture generation by incorporating rich contextual information within referential settings. Participants engaged in various conversational scenarios, all based on referential communication tasks. The dataset provides a rich set of multimodal recordings such as motion capture, speech, gaze, and scene graphs. This comprehensive dataset aims to enhance the understanding and development of gesture generation models in 3D scenes by providing diverse and contextually rich data.
-            </p>
-        </div>
-    </section>
-    <!-- Image Section -->
-    <section class="py-8 bg-white">
-        <div class="max-w-4xl mx-auto">
-            <div class="flex justify-center">
-                <img src="/media/g8119.png" alt="media/g8119.png" class="w-2/3">
+    <main>
+        <section class="section gallery-section" aria-labelledby="excerpts">
+            <div class="section-content">
+                <h2 id="excerpts">Referential gestures in conversation</h2>
+                <p>These excerpts pair recorded speech and motion with egocentric views and highlights timed to annotated object references.</p>
+                <figure class="excerpt">
+                    <video id="excerpt-player" controls playsinline preload="none" width="1920" height="1080"
+                           src="media/referential/mm-conv-210-chair-by-window-references.mp4" poster="media/referential/mm-conv-210-chair-by-window-references-poster.jpg" aria-labelledby="excerpt-title">
+                        <track kind="captions" srclang="en" label="English" src="media/referential/mm-conv-210-chair-by-window-references.vtt">
+                    </video>
+                    <figcaption aria-live="polite" aria-atomic="true">
+                        <h3 id="excerpt-title">Chair by the window</h3>
+                        <p id="excerpt-caption">The speaker refers to an open-back chair, the window, and a potted flower. The two synchronized views follow the original gestures and speech. Timed annotations identify both spoken references and references paired with released pointing gestures.</p>
+                    </figcaption>
+                </figure>
+                <div class="clip-picker" role="group" aria-label="Choose a conversation excerpt" hidden>
+                    <button type="button" data-clip="mm-conv-210-chair-by-window-references" data-caption="The speaker refers to an open-back chair, the window, and a potted flower. The two synchronized views follow the original gestures and speech. Timed annotations identify both spoken references and references paired with released pointing gestures." aria-pressed="true" aria-controls="excerpt-player">
+                        <img src="media/referential/mm-conv-210-chair-by-window-references-poster.jpg" alt="" width="1920" height="1080">
+                        <span>Chair by the window</span>
+                    </button>
+                    <button type="button" data-clip="mm-conv-227-chandelier-to-tabletop" data-caption="A speaker refers overhead to the chandelier, then discusses the small statuette and dining table. The two synchronized views let viewers follow the change in pointing direction." aria-pressed="false" aria-controls="excerpt-player">
+                        <img src="media/referential/mm-conv-227-chandelier-to-tabletop-poster.jpg" alt="" width="1920" height="1080">
+                        <span>Chandelier to tabletop</span>
+                    </button>
+                    <button type="button" data-clip="mm-conv-209-what-stays" data-caption="A speaker refers to a wastebasket as “that one,” mentions a pillow, then shifts attention to a plant. The marker links the spoken expressions to their annotated objects." aria-pressed="false" aria-controls="excerpt-player">
+                        <img src="media/referential/mm-conv-209-what-stays-poster.jpg" alt="" width="1920" height="1080">
+                        <span>What stays</span>
+                    </button>
+                    <button type="button" data-clip="mm-conv-222-paper-box-book" data-caption="The speaker refers back to a newspaper before pointing to a box and asking about a book. The two views track the original sequence of references at capture speed." aria-pressed="false" aria-controls="excerpt-player">
+                        <img src="media/referential/mm-conv-222-paper-box-book-poster.jpg" alt="" width="1920" height="1080">
+                        <span>Paper, box, and book</span>
+                    </button>
+                    <button type="button" data-clip="mm-conv-227-two-statuettes" data-caption="A speaker contrasts two statuettes against their backgrounds. The marker follows “it,” “that one,” and “the one in the back” as the referent changes." aria-pressed="false" aria-controls="excerpt-player">
+                        <img src="media/referential/mm-conv-227-two-statuettes-poster.jpg" alt="" width="1920" height="1080">
+                        <span>Two statuettes</span>
+                    </button>
+                    <button type="button" data-clip="mm-conv-222-side-tables" data-caption="A speaker distinguishes two side tables and a statuette. The timed labels show when “that one,” “not that table,” and “the small one” refer to different scene objects." aria-pressed="false" aria-controls="excerpt-player">
+                        <img src="media/referential/mm-conv-222-side-tables-poster.jpg" alt="" width="1920" height="1080">
+                        <span>Side tables</span>
+                    </button>
+                </div>
+                <noscript><p>Watch the other excerpts by opening the video files directly.</p><ul>
+                    <li><a href="media/referential/mm-conv-227-chandelier-to-tabletop.mp4">Chandelier to tabletop</a></li>
+                    <li><a href="media/referential/mm-conv-209-what-stays.mp4">What stays</a></li>
+                    <li><a href="media/referential/mm-conv-222-paper-box-book.mp4">Paper, box, and book</a></li>
+                    <li><a href="media/referential/mm-conv-227-two-statuettes.mp4">Two statuettes</a></li>
+                    <li><a href="media/referential/mm-conv-222-side-tables.mp4">Side tables</a></li>
+                </ul></noscript>
             </div>
-        <p class="text-center mt-4 text-lg font-semibold">System overview</p>
-        <p class="text-center mt-2 text-gray-600">We record two-party conversations in a VR setup using the AI2-THOR simulator.</p>
-        </div>
-    </section>
-
-</section>
-    <!-- Background Section -->
-    <section class="py-8 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-2xl font-bold">Background</h2>
-            <p class="mt-4 text-gray-700">
-               Referential Communication is a specific mode of communication that often occurs within a situated dialogue. This can include identifying, describing, or giving instructions related to objects, locations, or people. This form of communication bridges the perceptual and conceptual understanding of one's surroundings. This relies on multimodal expressions, including spatial language and non-verbal behaviors like gaze and pointing gestures. When discussing spatial contexts, pointing or gesturing becomes a crucial addition to spatial language, providing a more immediate and often clearer method of specifying locations or directing attention to particular objects or areas. For agents to effectively understand and participate in referential communication within a situated dialogue, they need to be capable of interpreting and generating both verbal spatial references and non-verbal cues such as pointing gestures and gaze. This dual capability allows for a more nuanced and efficient exchange of information. 
-            </p>
-        </div>
-    </section>
-<!-- Embed Google Presentation Section -->
-<section class="py-8 bg-white">
-    <div class="max-w-4xl mx-auto">
-        <div class="flex justify-center">
-        <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vTzJGAytDeHA2T41BLrmo4q-pK6F0aKiKFGV2wbGHNDuJwEBOfj-SRCeW9ZJoaoA3wmqvdUbSuV73jt/embed?start=true&loop=true&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>        </div>
-        <p class="text-center mt-4 text-lg font-semibold">ECCV WS Presentation slides</p>
-    </div>
-</section>
-<section class="py-8 bg-white">
-    <div class="max-w-4xl mx-auto">
-        <div class="flex justify-center">
-            <video src="media/stream1.mp4" width="3228" height="1324" controls autoplay muted loop></video>
-        </div>
-        <p class="text-center mt-4 text-lg font-semibold">Data recording.</p>
-        <p class="text-center mt-2 text-gray-600">Stream skeletal data from motion capture to simulator.</p>
-    </div>
-    <!-- Carousel Section -->
-<section class="py-8 bg-gray-50">
-    <div class="max-w-4xl mx-auto">
-        <div class="flex justify-center space-x-4">
-            <img src="media/room227.png" alt="AI2-THOR simulator setup image 1" class="w-64 h-48 object-cover"> <!-- Increased size -->
-            <img src="media/room222.png" alt="AI2-THOR simulator setup image 2" class="w-64 h-48 object-cover"> <!-- Increased size -->
-        </div>
-    </div>
-</section>
-
-
-
-
-        <!-- Hugging Face Space Embed Section -->
-        <section class="py-8 bg-white">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-2xl font-bold text-center">Try it on Hugging Face Spaces</h2>
-                <div class="mt-4 flex justify-center">
-                <iframe
-            	src="https://annadeichler-mm-conv.static.hf.space"
-            	frameborder="0"
-            	width="850"
-            	height="450"
-                ></iframe>
-
+        </section>
+        <section class="section" aria-labelledby="recording">
+            <div class="section-content">
+                <h2 id="recording">How we recorded MM-Conv</h2>
+                <p>Two participants conversed in VR inside the AI2-THOR simulator. In these shared rooms, they used speech, gaze, and pointing to identify and describe objects.</p>
+                <figure class="content-media">
+                    <img src="media/g8119.png" alt="Diagram of the MM-Conv data collection setup" loading="lazy">
+                    <figcaption>System overview</figcaption>
+                </figure>
+                <figure class="content-media">
+                    <video src="media/stream1.mp4" width="3228" height="1324" controls playsinline preload="none"></video>
+                    <figcaption>Streaming skeletal motion capture to the simulator</figcaption>
+                </figure>
+                <div class="room-images">
+                    <img src="media/room227.png" alt="AI2-THOR simulator setup in room 227" loading="lazy">
+                    <img src="media/room222.png" alt="AI2-THOR simulator setup in room 222" loading="lazy">
                 </div>
             </div>
         </section>
-    <script>
-        document.querySelector('.hover-data').addEventListener('mouseenter', function() {
-            this.textContent = 'Soon';
-            this.style.backgroundColor = 'gray';
-            this.style.color = 'white';
-        });
-        document.querySelector('.hover-data').addEventListener('mouseleave', function() {
-            this.textContent = 'Data';
-            this.style.backgroundColor = '';
-            this.style.color = '';
-        });
-    </script>
+        <section class="section alternate" aria-labelledby="dataset">
+            <div class="section-content">
+                <h2 id="dataset">Explore the dataset</h2>
+                <ul class="resource-links">
+                    <li><a href="https://huggingface.co/datasets/hsi-workshop/referential-gesture-challenge">Dataset on Hugging Face</a></li>
+                    <li><a href="https://huggingface.co/spaces/annadeichler/MM-Conv">Open the interactive demo</a></li>
+                    <li><a href="https://www.hsi-workshop.com">Referential Gesture Generation Challenge · HSI Workshop, ECCV 2026</a></li>
+                </ul>
+                <iframe class="demo-frame" src="https://annadeichler-mm-conv.static.hf.space" title="MM-Conv interactive demo on Hugging Face" loading="lazy" height="450"></iframe>
+            </div>
+        </section>
+        <section class="section" aria-labelledby="papers">
+            <div class="section-content">
+                <h2 id="papers">Papers and slides</h2>
+                <ul class="resource-links">
+                    <li><a href="https://arxiv.org/abs/2605.21796">LREC 2026 full paper</a></li>
+                    <li><a href="https://arxiv.org/abs/2410.00253">ECCV Multimodal Agents Workshop paper</a></li>
+                </ul>
+                <h3>Abstract</h3>
+                <p>In this paper, we present a novel dataset captured using a VR headset to record conversations between participants within a physics simulator (AI2-THOR). Our primary objective is to extend the field of co-speech gesture generation by incorporating rich contextual information within referential settings. Participants engaged in various conversational scenarios, all based on referential communication tasks. The dataset provides a rich set of multimodal recordings such as motion capture, speech, gaze, and scene graphs. This comprehensive dataset aims to enhance the understanding and development of gesture generation models in 3D scenes by providing diverse and contextually rich data.</p>
+                <h3 class="slides-heading">ECCV workshop presentation</h3>
+                <iframe class="slides-frame" src="https://docs.google.com/presentation/d/e/2PACX-1vTzJGAytDeHA2T41BLrmo4q-pK6F0aKiKFGV2wbGHNDuJwEBOfj-SRCeW9ZJoaoA3wmqvdUbSuV73jt/embed?start=false&amp;loop=false&amp;delayms=3000" title="ECCV workshop presentation slides" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </section>
+    </main>
+    <script src="gallery.js" defer></script>
 </body>
-
 </html>
